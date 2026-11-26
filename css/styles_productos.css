@@ -259,3 +259,7 @@ td input[data-action="activate"] {
   background-color: var(--green-pastel);
   color: var(--green-dark);
 }
+
+[hidden] {
+  display: none !important;
+}

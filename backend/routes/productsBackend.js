@@ -4,19 +4,10 @@ const pool = require("../db");
 const router = express.Router();
 
 const { requireAuth, requireRole } = require("../middleware/auth");
-
+const { parseId, isValidId } = require("../utils/validators");
 
 const MAX_NAME_LENGTH = 100;
 const MAX_PRICE = 100000000;
-const MAX_ID = 2147483647; // el mayor entero que acepta PostgreSQL en una columna INTEGER
-
-function parseId(value) {
-  return /^\d+$/.test(value) ? Number(value) : NaN;
-}
-
-function isValidId(id) {
-  return Number.isInteger(id) && id > 0 && id <= MAX_ID;
-}
 
 function isValidProduct(name, price) {
   return (

@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const productsRouter = require("./routes/productsBackend");
 const authRouter = require("./routes/auth");
+const usersRouter = require("./routes/users")
 
 const app = express();
 app.disable("x-powered-by");
@@ -13,6 +14,7 @@ app.use(express.json());
 
 app.use("/api/auth", authRouter);
 app.use("/api/productos", productsRouter);
+app.use("/api/users", usersRouter)
 
 app.get("/hola", (req, res) => {
   res.send("Servidor activo");
